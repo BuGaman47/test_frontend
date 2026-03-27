@@ -1,12 +1,12 @@
 require('dotenv').config();
 
-const express           = require('express');
-const cors              = require('cors');
-const usersRouter       = require('./routes/users');
+const express = require('express');
+const cors = require('cors');
+const usersRouter = require('./routes/users');
 const departmentsRouter = require('./routes/departments');
-const errorHandler      = require('./middleware/errorHandler');
+const errorHandler = require('./middleware/errorHandler');
 
-const app  = express();
+const app  = express(); 
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
@@ -16,7 +16,7 @@ app.get('/', (req, res) => {
   res.json({ success: true, message: 'Frontend Test API is running 🚀', version: '2.0.0' });
 });
 
-app.use('/users',       usersRouter);
+app.use('/users', usersRouter);
 app.use('/departments', departmentsRouter);
 
 app.use((req, res) => {

@@ -1,5 +1,5 @@
 // Global error handler — ต้องลงทะเบียนเป็น middleware ตัวสุดท้ายใน app.js
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res) => {
   console.error('[ErrorHandler]', err);
   res.status(err.status || 500).json({
     success:   false,
@@ -8,4 +8,4 @@ const errorHandler = (err, req, res, next) => {
   });
 };
 
-module.exports = errorHandler;
+export default errorHandler;

@@ -1,6 +1,7 @@
-const mysql = require('mysql2/promise');
 
-const pool = mysql.createPool({
+import { createPool } from 'mysql2/promise';
+
+const pool = createPool({
   host:     process.env.DB_HOST     || 'localhost',
   port:     parseInt(process.env.DB_PORT || '3306'),
   database: process.env.DB_NAME     || 'frontend_test',
@@ -12,4 +13,4 @@ const pool = mysql.createPool({
   queueLimit:         0,
 });
 
-module.exports = pool;
+export default pool;

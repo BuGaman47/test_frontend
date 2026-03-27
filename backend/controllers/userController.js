@@ -1,4 +1,4 @@
-const pool = require('../db');
+import pool from '../db';
 
 // ── GET /users ────────────────────────────────────────────────
 // Query params: page, limit, search, gender, sort, order, department_id
@@ -304,4 +304,4 @@ function validateAddress({ house_no, district, province, postal_code }) {
   return errors;
 }
 
-module.exports = { getUsers, getUserById, createUser, updateUser, deleteUser };
+export default { getUsers, getUserById, createUser, updateUser, deleteUser };
